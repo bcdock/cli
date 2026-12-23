@@ -1,0 +1,69 @@
+.nh
+.TH "BCDOCK" "1" "Jan 2025" "BCDock CLI" "BCDock Manual"
+
+.SH NAME
+bcdock-al-go-export - Write the AL-Go build scripts to a folder
+
+
+.SH SYNOPSIS
+\fBbcdock al-go export [flags]\fP
+
+
+.SH DESCRIPTION
+Write the PowerShell scripts that run an AL-Go for GitHub build on a BCDock
+environment to a folder. They ship inside the CLI, so they always match its
+version. The BCDock file in your repo's .AL-Go folder calls this during a
+build; run it yourself to read the scripts.
+
+.PP
+Files of the same name in the folder are replaced. This command never checks
+auth or calls the API.
+
+.PP
+Exit codes:
+  0   ok
+  1   general error (the folder cannot be written)
+
+
+.SH OPTIONS
+\fB-h\fP, \fB--help\fP[=false]
+	help for export
+
+.PP
+\fB--out\fP=""
+	Folder to write the scripts to
+
+
+.SH OPTIONS INHERITED FROM PARENT COMMANDS
+\fB--api-url\fP=""
+	API base URL (env: BCDOCK_API_URL)
+
+.PP
+\fB--no-color\fP[=false]
+	Disable colored output
+
+.PP
+\fB-o\fP, \fB--output\fP="table"
+	Output format: table, json, csv
+
+.PP
+\fB-q\fP, \fB--quiet\fP[=false]
+	Suppress non-essential output
+
+.PP
+\fB--timeout\fP=30s
+	Request timeout
+
+.PP
+\fB--token\fP=""
+	API token (env: BCDOCK_TOKEN)
+
+
+.SH EXAMPLE
+.EX
+  bcdock al-go export --out ./bcdock-al-go
+.EE
+
+
+.SH SEE ALSO
+\fBbcdock-al-go(1)\fP
