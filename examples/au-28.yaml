@@ -1,0 +1,22 @@
+# A minimal BCDock environment recipe.
+#
+#   bcdock env create --manifest examples/au-28.yaml
+#
+# Relative file: paths resolve against THIS file's directory, not your working
+# directory, so the recipe works from anywhere in the repo.
+
+schema: bcdock-env/v1
+
+# The major alone takes the newest BC 28 build that is ready, and keeps working
+# longest. 28.5 stops when that minor is no longer kept ready, a full version
+# when that one build is retired. For what is ready now, run
+#   bcdock artifacts list --region australiaeast --fast-only
+bcVersion: 28
+country: au
+region: australiaeast
+artifactType: Sandbox
+
+# Apps publish in the order listed. v1 does not resolve AL dependencies, so list
+# them in dependency order yourself.
+apps:
+  - file: ./apps/HelloWorld.app
